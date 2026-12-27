@@ -5,6 +5,7 @@ release = "0.1.0"
 
 html_theme = "furo"
 html_title = "Cairn " + release
+html_baseurl = "https://cairn-sys.github.io/cairn/"
 exclude_patterns = ["requirements.txt"]
 primary_domain = "c"
 highlight_language = "c"

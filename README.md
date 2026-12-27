@@ -28,7 +28,7 @@ cairn_synced(replica, ticket, succeeded);
 cairn_append(replica, client, request, first_open, command, size);
 ```
 
-[`examples/counter.c`](examples/counter.c) is a complete program with three servers, one of which gets damaged and repaired. [`docs/`](docs/index.rst) explains how to write your own.
+[`examples/counter.c`](examples/counter.c) is a complete program with three servers, one of which gets damaged and repaired. The [documentation](https://cairn-sys.github.io/cairn/) explains how to write your own.
 
 `host` holds the functions that send, write, sync and apply. All memory is allocated in `cairn_open`, and storage never grows beyond the size it is given.
 
