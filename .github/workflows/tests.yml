@@ -1,0 +1,55 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: Seeds for each test
+        default: "5000"
+      first_seed:
+        description: First seed
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SEEDS: ${{ inputs.seeds || '200' }}
+  FIRST_SEED: ${{ inputs.first_seed || '1' }}
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, cc: gcc, flags: -O3}
+          - {os: ubuntu-24.04, cc: clang, flags: -O2}
+          - {os: ubuntu-24.04-arm, cc: gcc, flags: -O2}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make check CC=${{ matrix.cc }} CFLAGS="${{ matrix.flags }} -Werror"
+
+  sanitize:
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: ["address,undefined", memory]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make check CC=clang SANITIZE=${{ matrix.sanitizer }}
