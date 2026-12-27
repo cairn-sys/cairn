@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "test.h"
 
 /* Storage has a fixed size and is written over and over. Nothing may be

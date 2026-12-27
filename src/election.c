@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "internal.h"
 
 bool cairn_is_majority(uint32_t servers, uint32_t members)

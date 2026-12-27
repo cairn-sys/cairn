@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "history.h"
 
 static size_t position_of(const uint64_t *log, size_t length, uint64_t command)

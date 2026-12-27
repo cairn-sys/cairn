@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "internal.h"
 
 /* Every server takes a snapshot at the same place in the log. If fewer than half of the servers

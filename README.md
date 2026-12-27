@@ -64,3 +64,7 @@ The simulator is a library too, `libcairnsim.a`, with its interface in [`sim.h`]
 | `src/repair.c` | Unreadable entries: ask, repair, drop |
 | `src/snapshot.c` | Snapshots, and comparing them |
 | `sim/` | The simulated network, disks and clients |
+
+## License
+
+Copyright 2026 Raja Babu. Licensed under the [Apache License 2.0](LICENSE).

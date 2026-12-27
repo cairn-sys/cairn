@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "test.h"
 
 /* A server that cannot read an entry gets it from another one. It may drop the

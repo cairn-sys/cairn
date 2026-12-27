@@ -8,3 +8,5 @@ Open an issue before a larger change, so that nobody works for nothing.
 - Code follows `.clang-format`. Exported names start with `cairn_`.
 
 A failing seed is a good bug report: send the command that the test printed, the compiler and the commit.
+
+Contributions are licensed under the Apache License 2.0, like the rest of the project.

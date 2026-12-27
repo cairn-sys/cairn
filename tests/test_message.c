@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "test.h"
 
 /* The network loses, repeats, delays, reorders and damages messages. None of

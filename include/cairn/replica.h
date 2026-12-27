@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #ifndef CAIRN_REPLICA_H
 #define CAIRN_REPLICA_H
 

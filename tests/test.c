@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "test.h"
 
 struct cairn_sim_result test_run(const struct test *test, uint64_t seed, FILE *log)

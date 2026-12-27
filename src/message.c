@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "internal.h"
 
 static void fill_in(const struct cairn_replica *r, struct message *message)

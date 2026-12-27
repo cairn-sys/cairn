@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "test.h"
 
 /* Several kinds of faults in one run, drawn by chance. They find what nobody

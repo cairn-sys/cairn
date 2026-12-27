@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #ifndef CAIRN_SIM_DISK_H
 #define CAIRN_SIM_DISK_H
 

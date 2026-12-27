@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "test.h"
 
 /* Two logs that agree on one entry agree on everything before it, and an entry

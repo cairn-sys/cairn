@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "internal.h"
 
 /* Storage has two halves, and one of them is in use. A half begins with two copies of a journal

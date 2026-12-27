@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "internal.h"
 
 /* Says how far the log agrees with the leader's, but only as far as it is on disk and readable:

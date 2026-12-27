@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "test.h"
 
 /* A snapshot stands for the entries it replaces. Nothing else may change. */

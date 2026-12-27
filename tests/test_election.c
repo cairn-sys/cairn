@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "test.h"
 
 /* A term has one leader at most, and a cluster that can talk gets one. */

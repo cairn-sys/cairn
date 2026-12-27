@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "internal.h"
 
 struct entry *cairn_log_at(const struct cairn_replica *r, uint64_t index)

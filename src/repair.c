@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "internal.h"
 
 /* An entry with an unreadable command was damaged, or a power cut hit it while it was written.

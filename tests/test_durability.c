@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 #include "test.h"
 
 /* What was answered is on disk at a majority, and only a finished sync puts it
