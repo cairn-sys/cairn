@@ -28,7 +28,7 @@ cairn_synced(replica, ticket, succeeded);
 cairn_append(replica, client, request, first_open, command, size);
 ```
 
-[`examples/counter.c`](examples/counter.c) is a complete program with three servers, one of which gets damaged and repaired.
+[`examples/counter.c`](examples/counter.c) is a complete program with three servers, one of which gets damaged and repaired. [`docs/`](docs/index.rst) explains how to write your own.
 
 `host` holds the functions that send, write, sync and apply. All memory is allocated in `cairn_open`, and storage never grows beyond the size it is given.
 
@@ -66,7 +66,7 @@ The simulator is a library too, `libcairnsim.a`, with its interface in [`sim.h`]
 | `src/repair.c` | Unreadable entries: ask, repair, drop |
 | `src/snapshot.c` | Snapshots, and comparing them |
 | `sim/` | The simulated network, disks and clients |
-| `examples/` | A first program |
+| `examples/`, `docs/` | A first program, and the documentation (`make docs`) |
 
 ## License
 

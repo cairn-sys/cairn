@@ -1,5 +1,6 @@
 CFLAGS ?= -O2 -g
 PREFIX ?= /usr/local
+SPHINXBUILD ?= sphinx-build
 SEEDS ?= 100
 FIRST_SEED ?= 1
 BUILD := build
@@ -34,6 +35,11 @@ examples: $(BUILD)/examples/counter
 check: tests examples
 	$(BUILD)/tests/run -n $(SEEDS) -s $(FIRST_SEED)
 	$(BUILD)/examples/counter $(BUILD)/examples | diff docs/counter.txt -
+
+# Needs the packages in docs/requirements.txt.
+docs:
+	python3 docs/check_api.py
+	$(SPHINXBUILD) -W -n --keep-going -b html docs $(BUILD)/docs
 
 # How much of the library the tests reach, passing or not.
 coverage:
@@ -71,4 +77,4 @@ clean:
 
 -include $(LIB_OBJECTS:.o=.d) $(SIM_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
-.PHONY: all tests examples check coverage install clean
+.PHONY: all tests examples check docs coverage install clean
