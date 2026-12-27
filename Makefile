@@ -1,11 +1,20 @@
 CFLAGS ?= -O2 -g
 PREFIX ?= /usr/local
+SEEDS ?= 100
+FIRST_SEED ?= 1
 BUILD := build
 
+# make check SANITIZE=address,undefined
+# make check SANITIZE=memory CC=clang     (Linux only)
 ifdef SANITIZE
 comma := ,
 BUILD := build/$(subst $(comma),-,$(SANITIZE))
 CFLAGS := -O1 -g -fno-omit-frame-pointer -fsanitize=$(SANITIZE) -fno-sanitize-recover=all
+endif
+
+ifdef COVERAGE
+BUILD := build/coverage
+CFLAGS := -O0 -g --coverage
 endif
 
 override CFLAGS += -std=c11 -Wall -Wextra -Wshadow -Wstrict-prototypes -Wno-unused-parameter \
@@ -14,8 +23,20 @@ override CPPFLAGS += -D_DEFAULT_SOURCE -D_DARWIN_C_SOURCE -Iinclude -MMD -MP
 
 LIB_OBJECTS := $(patsubst %.c,$(BUILD)/%.o,$(wildcard src/*.c))
 SIM_OBJECTS := $(patsubst %.c,$(BUILD)/%.o,$(wildcard sim/*.c))
+TEST_OBJECTS := $(patsubst %.c,$(BUILD)/%.o,$(wildcard tests/*.c))
 
 all: $(BUILD)/libcairn.a $(BUILD)/libcairnsim.a
+
+tests: $(BUILD)/tests/run
+
+check: tests
+	$(BUILD)/tests/run -n $(SEEDS) -s $(FIRST_SEED)
+
+# How much of the library the tests reach, passing or not.
+coverage:
+	-$(MAKE) check COVERAGE=1
+	gcov -o build/coverage/src src/*.c | grep -A1 "^File 'src"
+	@rm -f *.gcov
 
 $(BUILD)/libcairn.a: $(LIB_OBJECTS)
 	$(AR) rcs $@ $^
@@ -23,6 +44,9 @@ $(BUILD)/libcairn.a: $(LIB_OBJECTS)
 # The simulator calls the log, so it comes first when linking.
 $(BUILD)/libcairnsim.a: $(SIM_OBJECTS)
 	$(AR) rcs $@ $^
+
+$(BUILD)/tests/run: $(TEST_OBJECTS) $(BUILD)/libcairnsim.a $(BUILD)/libcairn.a
+	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $@
 
 $(BUILD)/%.o: %.c
 	@mkdir -p $(@D)
@@ -39,6 +63,6 @@ install: all
 clean:
 	rm -rf build
 
--include $(LIB_OBJECTS:.o=.d) $(SIM_OBJECTS:.o=.d)
+-include $(LIB_OBJECTS:.o=.d) $(SIM_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
-.PHONY: all install clean
+.PHONY: all tests check coverage install clean
