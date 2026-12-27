@@ -1,0 +1,7 @@
+added 1 to 100
+server 2 is down, and 16384 bytes of its file are damaged
+added 101 to 200 without it
+server 2 is back and has found the damage
+server 0 has 20100
+server 1 has 20100
+server 2 has 20100

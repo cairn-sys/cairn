@@ -29,8 +29,11 @@ all: $(BUILD)/libcairn.a $(BUILD)/libcairnsim.a
 
 tests: $(BUILD)/tests/run
 
-check: tests
+examples: $(BUILD)/examples/counter
+
+check: tests examples
 	$(BUILD)/tests/run -n $(SEEDS) -s $(FIRST_SEED)
+	$(BUILD)/examples/counter $(BUILD)/examples | diff docs/counter.txt -
 
 # How much of the library the tests reach, passing or not.
 coverage:
@@ -46,6 +49,9 @@ $(BUILD)/libcairnsim.a: $(SIM_OBJECTS)
 	$(AR) rcs $@ $^
 
 $(BUILD)/tests/run: $(TEST_OBJECTS) $(BUILD)/libcairnsim.a $(BUILD)/libcairn.a
+	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $@
+
+$(BUILD)/examples/counter: $(BUILD)/examples/counter.o $(BUILD)/libcairn.a
 	$(CC) $(CFLAGS) $(LDFLAGS) $^ -o $@
 
 $(BUILD)/%.o: %.c
@@ -65,4 +71,4 @@ clean:
 
 -include $(LIB_OBJECTS:.o=.d) $(SIM_OBJECTS:.o=.d) $(TEST_OBJECTS:.o=.d)
 
-.PHONY: all tests check coverage install clean
+.PHONY: all tests examples check coverage install clean
