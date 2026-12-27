@@ -13,10 +13,15 @@ override CFLAGS += -std=c11 -Wall -Wextra -Wshadow -Wstrict-prototypes -Wno-unus
 override CPPFLAGS += -D_DEFAULT_SOURCE -D_DARWIN_C_SOURCE -Iinclude -MMD -MP
 
 LIB_OBJECTS := $(patsubst %.c,$(BUILD)/%.o,$(wildcard src/*.c))
+SIM_OBJECTS := $(patsubst %.c,$(BUILD)/%.o,$(wildcard sim/*.c))
 
-all: $(BUILD)/libcairn.a
+all: $(BUILD)/libcairn.a $(BUILD)/libcairnsim.a
 
 $(BUILD)/libcairn.a: $(LIB_OBJECTS)
+	$(AR) rcs $@ $^
+
+# The simulator calls the log, so it comes first when linking.
+$(BUILD)/libcairnsim.a: $(SIM_OBJECTS)
 	$(AR) rcs $@ $^
 
 $(BUILD)/%.o: %.c
@@ -26,7 +31,7 @@ $(BUILD)/%.o: %.c
 install: all
 	install -d $(DESTDIR)$(PREFIX)/include/cairn $(DESTDIR)$(PREFIX)/lib/pkgconfig
 	install -m 644 include/cairn/*.h $(DESTDIR)$(PREFIX)/include/cairn
-	install -m 644 $(BUILD)/libcairn.a $(DESTDIR)$(PREFIX)/lib
+	install -m 644 $(BUILD)/libcairn.a $(BUILD)/libcairnsim.a $(DESTDIR)$(PREFIX)/lib
 	printf '%s\n' 'Name: cairn' 'Description: Replicated log that repairs damaged disks' \
 		'Version: 0.1.0' 'Cflags: -I$(PREFIX)/include' 'Libs: -L$(PREFIX)/lib -lcairn' \
 		> $(DESTDIR)$(PREFIX)/lib/pkgconfig/cairn.pc
@@ -34,6 +39,6 @@ install: all
 clean:
 	rm -rf build
 
--include $(LIB_OBJECTS:.o=.d)
+-include $(LIB_OBJECTS:.o=.d) $(SIM_OBJECTS:.o=.d)
 
 .PHONY: all install clean
