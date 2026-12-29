@@ -218,13 +218,17 @@ void cairn_stop_leading(struct cairn_replica *r)
     }
 }
 
-/* Only once the whole log is committed. So whoever sees a set after an entry knows that the
- * entry is committed, and two sets with one server more or less have majorities that meet. */
+static bool may_change(const struct cairn_replica *r);
+
+/* Only once the whole log is committed, including an entry of this term. So whoever sees a set
+ * after an entry knows that the entry is committed, and two sets with one server more or less
+ * have majorities that meet. */
 static void change_members(struct cairn_replica *r)
 {
     uint32_t added = r->changes_to & ~r->members;
 
-    if (r->changes_to == 0 || r->commit != r->last || !cairn_storage_room(r, 1, 0)) {
+    if (r->changes_to == 0 || r->commit != r->last || !may_change(r) ||
+        !cairn_storage_room(r, 1, 0)) {
         return;
     }
     if (added != 0) { /* most likely it has nothing yet */
