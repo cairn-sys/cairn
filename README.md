@@ -67,7 +67,6 @@ The simulator is a library too, `libcairnsim.a`, with its interface in [`sim.h`]
 | `src/snapshot.c` | Snapshots, and comparing them |
 | `sim/` | The simulated network, disks and clients |
 | `examples/`, `docs/` | A first program, and the documentation (`make docs`) |
-| `CairnProblem/` | Checked statements of the decisions in the C sources |
 
 ## License
 

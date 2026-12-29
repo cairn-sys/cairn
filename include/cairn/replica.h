@@ -178,12 +178,8 @@ void cairn_read(struct cairn_replica *replica, uint64_t client, uint64_t request
 void cairn_compact(struct cairn_replica *replica);
 
 /* Asks a leader to change the members, or to hand over to another member.
- * Either may be declined. A change adds or removes one server. While one is
- * held, or leadership is being handed over, the leader declines new commands
- * and will not start the other. The change is written only once the whole log
- * is committed, so any two majorities of the old and new sets have a server in
- * common. If the election timeout passes before that write, the leader drops
- * the change and does not write it. Repeat until cairn_look shows the members. */
+ * Either may be declined. Repeat until cairn_look shows it happened. Until then,
+ * for up to an election timeout, the leader declines new commands. */
 void cairn_change(struct cairn_replica *replica, uint32_t members);
 void cairn_transfer(struct cairn_replica *replica, uint32_t server);
 
