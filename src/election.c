@@ -20,7 +20,8 @@ void cairn_reset_deadline(struct cairn_replica *r)
 {
     uint64_t timeout = r->config.election_timeout;
 
-    r->deadline = r->now + timeout + r->host.random(r->host.context) % timeout;
+    /* life is fixed at open. A step does not draw again. */
+    r->deadline = r->now + timeout + r->life % timeout;
 }
 
 static void enter_term(struct cairn_replica *r, uint64_t term, uint32_t vote)
