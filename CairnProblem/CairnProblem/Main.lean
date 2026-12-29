@@ -1,0 +1,69 @@
+import CairnProblem.Clock.Theorems
+import CairnProblem.Damage.Theorems
+import CairnProblem.Determinism.Theorems
+import CairnProblem.Heartbeat.Theorems
+import CairnProblem.Membership.Theorems
+import CairnProblem.Order.Theorems
+import CairnProblem.Session.Theorems
+import CairnProblem.Silence.Theorems
+import CairnProblem.Snapshot.Theorems
+import CairnProblem.SoleMember.Theorems
+import CairnProblem.Storage.Theorems
+import CairnProblem.Version.Theorems
+
+namespace CairnProblem
+
+/-!
+# Solutions
+
+Each theorem is the decision in the C file named in that module, checked
+by Lean. They are not a proof that every execution of the C program meets
+the header.
+-/
+
+export Determinism (replica_matches_the_spec)
+export Order (committed_commands_are_applied_once_in_order)
+export Damage (not_dropped_while_the_index_is_committed
+  a_short_bad_count_has_a_good_copy)
+export Silence (every_bad_copy_of_a_committed_index_is_not_dropped
+  every_bad_copy_cannot_be_given)
+export Heartbeat (damage_in_the_window_matches_a_torn_write)
+export SoleMember (drops_only_without_the_note)
+export Snapshot (isMajority_iff one_of_three_is_not_a_majority
+  two_of_three_is_a_majority replaces_the_log_only_after_the_same_digest
+  a_different_snapshot_stops_the_server a_stopped_server_does_not_replace)
+export Version (raise_is_known_by_every_peer)
+export Session (a_repeat_names_the_same_position
+  a_command_over_the_limit_is_declined
+  below_first_open_is_outside_the_window
+  the_next_window_reuses_the_slot
+  a_shared_slot_does_not_answer_done
+  a_shared_slot_still_advances
+  a_repeat_does_not_advance
+  an_equal_request_repeats
+  a_later_request_in_the_same_slot_proceeds
+  one_window_uses_each_slot_once
+  a_later_request_is_outside_the_stored_key
+  a_false_positive_names_the_stored_position)
+export Membership (one_server_apart_majorities_meet
+  an_empty_proposal_is_refused
+  a_wider_change_is_refused
+  a_handoff_refuses_the_change
+  a_second_change_is_refused
+  the_entry_is_written_only_after_the_log_is_committed
+  a_written_change_clears_the_pending_value
+  a_timeout_clears_a_pending_change
+  a_timeout_does_not_log
+  a_timeout_drops_a_held_change
+  a_held_change_is_logged_only_when_committed
+  a_held_change_waits_while_the_log_is_behind
+  a_logged_change_survives_the_timeout
+  a_pending_change_declines_commands
+  a_handoff_declines_commands
+  a_pending_change_refuses_transfer
+  a_commit_moves_only_in_the_current_term
+  a_read_waits_for_an_entry_of_this_term)
+export Storage (a_fit_stays_inside past_the_command_area_is_half_full)
+export Clock (a_wrong_clock_does_not_change_a_committed_command)
+
+end CairnProblem
